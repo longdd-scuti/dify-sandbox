@@ -1,5 +1,5 @@
 param(
-    [string]$Image = 'local/dify-sandbox:main-py3.14.10-node24.22.3',
+    [string]$Image = 'scutiasia/dify-sandbox:scuti-main-1.1',
     [switch]$ReportAll
 )
 $ErrorActionPreference = 'Stop'
@@ -26,7 +26,7 @@ try {
     if (-not $ready) { throw 'Sandbox did not become healthy' }
     $cases = @(
         @{ language = 'python3'; expected = '3.14.10'; code = 'import sys; print(".".join(map(str, sys.version_info[:3])))' },
-        @{ language = 'nodejs'; expected = 'v24.22.3'; code = 'console.log(process.version)' },
+        @{ language = 'nodejs'; expected = 'v24.24.0'; code = 'console.log(process.version)' },
         @{ language = 'python3'; expected = '{"result": 42}'; code = 'import json, base64; print(json.dumps({"result": int(base64.b64decode("NDI="))}))' },
         @{ language = 'nodejs'; expected = '{"result":42}'; code = 'console.log(JSON.stringify({result:Number(Buffer.from("NDI=", "base64").toString())}))' },
         @{ language = 'nodejs'; expected = 'async-ok'; code = 'setTimeout(() => console.log("async-ok"), 10)' },

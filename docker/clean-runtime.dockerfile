@@ -15,13 +15,13 @@ RUN find internal -name '*.sh' -exec sed -i 's/\r$//' {} + \
  && go build -trimpath -ldflags="-s -w" -o /out/main ./cmd/server \
  && go build -trimpath -ldflags="-s -w" -o /out/env ./cmd/dependencies
 ARG TARGETARCH
-# Checksums from https://nodejs.org/dist/v24.22.3/SHASUMS256.txt.
+# Checksums from https://nodejs.org/dist/v24.24.0/SHASUMS256.txt.
 RUN case "$TARGETARCH" in \
-      amd64) node_arch=x64; node_sha=4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb ;; \
-      arm64) node_arch=arm64; node_sha=6e51a2ada00f0011cc266f65d98922b403d7ad88f809ca2aa615a5fe1ce6e86c ;; \
+      amd64) node_arch=x64; node_sha=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17 ;; \
+      arm64) node_arch=arm64; node_sha=1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31 ;; \
       *) echo "Unsupported architecture: $TARGETARCH"; exit 1 ;; \
     esac \
- && curl --fail --show-error --location --retry 3 "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-${node_arch}.tar.xz" -o /tmp/node.tar.xz \
+ && curl --fail --show-error --location --retry 3 "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-${node_arch}.tar.xz" -o /tmp/node.tar.xz \
  && printf '%s  /tmp/node.tar.xz\n' "$node_sha" | sha256sum -c - \
  && mkdir /out/node \
  && tar -xJf /tmp/node.tar.xz -C /out/node --strip-components=1
@@ -50,7 +50,7 @@ COPY dependencies/python-requirements.txt /dependencies/python-requirements.txt
 COPY docker/clean-entrypoint.sh /entrypoint.sh
 RUN sed -i 's/\r$//' /entrypoint.sh && chmod 755 /entrypoint.sh \
  && python3 -c 'import sys; assert sys.version_info[:3] == (3, 14, 10), sys.version' \
- && node -e 'if (process.version !== "v24.22.3") process.exit(1)' \
+ && node -e 'if (process.version !== "v24.24.0") process.exit(1)' \
  && /env && rm /env
 # The supervisor requires root for chroot/setuid; individual code runs drop UID.
 USER root
